@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AYAN B.P</title>
+    <style>
+        :root {
+            --bg1: #0c1324;
+            --bg2: #060913;
+            --accent: #ff2e63;
+            --accent2: #00d4b8;
+            --muted: #d1d7e6;
+            --glass: rgba(255,255,255,0.12);
+            --glass-2: rgba(255,255,255,0.18);
+            --red: #ff4a7a;
+            --green: #34e89e;
+            --violet: #c084fc;
+            --glow: 0 0 20px rgba(255,46,99,0.6);
+            --error: #ff6b6b;
+        }
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            font-family: 'Montserrat', system-ui, sans-serif;
+            background: radial-gradient(1200px 700px at 80% -10%, rgba(255,46,99,0.25), transparent 60%), 
+                        radial-gradient(900px 600px at -10% 110%, rgba(0,212,184,0.25), transparent 60%), 
+                        linear-gradient(180deg, var(--bg1), var(--bg2));
+            color: #f4f7fb;
+        }
+        .container { max-width: 1100px; margin-inline: auto; padding: 24px; }
+        .header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .logo { width: 48px; height: 48px; border-radius: 16px; background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: var(--glow); animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0% { box-shadow: var(--glow); }
+            50% { box-shadow: 0 0 30px rgba(255,46,99,0.8); }
+            100% { box-shadow: var(--glow); }
+        }
+        h1 { font-size: clamp(24px, 5vw, 34px); margin: 0; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+        .subtitle { font-size: 14px; color: var(--muted); font-weight: 500; }
+        .card { background: var(--glass); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(20px); border-radius: 28px; padding: 24px; box-shadow: 0 15px 40px rgba(0,0,0,.35); }
+        .controls { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; align-items: end; }
+        .controls .field { grid-column: span 12; }
+        @media(min-width:700px) {
+            .controls .field.sm-6 { grid-column: span 6; }
+            .controls .field.sm-4 { grid-column: span 4; }
+            .controls .field.sm-3 { grid-column: span 3; }
+            .controls .field.sm-2 { grid-column: span 2; }
+        }
+        label { font-size: 14px; color: var(--muted); display: block; margin: 8px 10px; font-weight: 600; }
+        input, select { width: 100%; padding: 16px 18px; border-radius: 18px; background: var(--glass-2); border: 1px solid rgba(255,255,255,.18); color: #f4f7fb; outline: none; font-size: 15px; transition: border-color .3s; }
+        input:focus, select:focus { border-color: var(--accent); }
+        input::placeholder { color: #b7c0d6; }
+        .btn { border: none; padding: 16px 20px; border-radius: 18px; font-weight: 700; cursor: pointer; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #060913; box-shadow: var(--glow); transition: transform .1s ease, box-shadow .3s ease; }
+        .btn:hover { box-shadow: 0 0 25px rgba(255,46,99,0.8); transform: scale(1.02); }
+        .btn:active { transform: scale(0.98); }
+        .btn.ghost { background: transparent; color: #f4f7fb; border: 1px solid rgba(255,255,255,.25); box-shadow: none; }
+        .btn.ghost:hover { box-shadow: 0 0 20px rgba(255,255,255,0.4); }
+        .btn.block { width: 100%; }
+        .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+        .tile { grid-column: span 12; padding: 28px; animation: fadeIn 0.5s ease; background: var(--glass-2); border-radius: 20px; box-shadow: 0 8px 24px rgba(0,0,0,.4); transition: transform 0.3s ease; }
+        .tile:hover { transform: translateY(-5px); }
+        @media(min-width:700px) { .tile.md-4 { grid-column: span 4; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .kpi-label { font-size: 16px; color: var(--muted); margin-bottom: 12px; font-weight: 600; text-transform: uppercase; }
+        .kpi-value { font-size: clamp(32px, 7vw, 48px); font-weight: 900; letter-spacing: 2px; padding: 12px 20px; border-radius: 12px; }
+        .pill { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; font-weight: 700; }
+        .pill.red { background: rgba(255,74,122,.3); border: 1px solid rgba(255,74,122,.7); color: #ffe6ed; }
+        .pill.green { background: rgba(52,232,158,.3); border: 1px solid rgba(52,232,158,.7); color: #e6fff3; }
+        .pill.violet { background: rgba(192,132,252,.3); border: 1px solid rgba(192,132,252,.7); color: #f0e7ff; }
+        .confidence { margin-top: 24px; text-align: center; }
+        .confidence-meter { width: 100%; height: 16px; background: rgba(255,255,255,.12); border-radius: 8px; overflow: hidden; }
+        .confidence-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .6s ease; }
+        .countdown { text-align: center; margin-top: 16px; font-size: 18px; color: var(--accent); font-weight: 700; display: none; }
+        #auth { text-align: center; margin-top: 80px; }
+        #main { display: none; }
+        .contact-info { margin: 20px 0; font-size: 16px; color: var(--muted); }
+        .contact-info a { color: var(--accent); text-decoration: none; font-weight: 600; }
+        .contact-info a:hover { text-decoration: underline; }
+        .error { color: var(--error); font-size: 14px; margin-top: 8px; display: none; }
+        .input-error { border-color: var(--error); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="auth">
+            <h1>AYAN B.P - Enter Access Code</h1>
+            <div class="contact-info">
+                <p>WhatsApp: +923454982068</p>
+                <p><a href="https://whatsapp.com/channel/0029Vav3NfM9Bb61dWliPw2B" target="_blank">Join Our WhatsApp Channel</a></p>
+            </div>
+            <input id="accessCode" type="password" placeholder="Enter code (e.g., AYAN-123)" style="margin: 24px 0;"/>
+            <div id="accessCodeError" class="error">Incorrect access code!</div>
+            <button id="btnSubmitCode" class="btn">Submit</button>
+        </div>
+        <div id="main">
+            <div class="header">
+                <div class="brand">
+                    <div class="logo"></div>
+                    <h1>AYAN B.P</h1>
+                </div>
+                <div class="subtitle">Big / Small • Color • Random Number (0-9)</div>
+            </div>
+            <div class="card" style="margin-top:16px">
+                <div class="controls">
+                    <div class="field sm-4">
+                        <label>Period Number</label>
+                        <input id="period" type="text" inputmode="numeric" placeholder="e.g. 20250826001" />
+                        <div id="periodError" class="error">Enter a valid period number (e.g., 20250826001)!</div>
+                    </div>
+                    <div class="field sm-3">
+                        <label>Game Mode</label>
+                        <select id="mode">
+                            <option value="all">All</option>
+                            <option value="color">Color Only</option>
+                            <option value="bigsmall">Big / Small Only</option>
+                            <option value="number">Number 0-9 Only</option>
+                        </select>
+                    </div>
+                    <div class="field sm-3">
+                        <label>Seed Salt</label>
+                        <input id="salt" type="text" placeholder="AYAN-123" />
+                    </div>
+                    <div class="field sm-2">
+                        <label>Auto Interval</label>
+                        <select id="autoSec">
+                            <option value="30">30s</option>
+                            <option value="60">1min</option>
+                            <option value="180">3min</option>
+                            <option value="300">5min</option>
+                        </select>
+                    </div>
+                    <div class="field sm-2">
+                        <button id="btnPredict" class="btn block">Predict</button>
+                    </div>
+                    <div class="field sm-2">
+                        <button id="btnAuto" class="btn ghost block">Auto: Off</button>
+                    </div>
+                </div>
+                <div class="countdown" id="countdown">Next prediction in: --s</div>
+            </div>
+            <div class="grid" style="margin-top:16px">
+                <div class="card tile md-4">
+                    <div class="kpi-label">Predicted Number</div>
+                    <div class="kpi-value" id="kpiNumber">—</div>
+                </div>
+                <div class="card tile md-4">
+                    <div class="kpi-label">Big / Small</div>
+                    <div class="kpi-value" id="kpiBS">—</div>
+                </div>
+                <div class="card tile md-4">
+                    <div class="kpi-label">Color</div>
+                    <div class="kpi-value" id="kpiColor">—</div>
+                </div>
+            </div>
+            <div class="card confidence" style="margin-top:16px">
+                <div class="kpi-label">Prediction Confidence</div>
+                <div class="kpi-value" id="confidenceValue">—%</div>
+                <div class="confidence-meter"><div class="confidence-fill" id="confidenceFill" style="width:0%"></div></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Hash function for randomization
+        function simpleHash(str) {
+            let hash = 5381;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 33) ^ str.charCodeAt(i);
+            }
+            return Math.abs(hash);
+        }
+
+        // Prediction function with debug logs
+        function predict(period, salt, mode) {
+            console.log('Predicting with:', { period, salt, mode });
+
+            const input = period + (salt || 'AYAN-2025') + String(Date.now());
+            const hash = simpleHash(input);
+            const number = (hash % 10 + Math.floor(Date.now() / 1000) % 10) % 10;
+
+            let bigSmall = number >= 5 ? 'Big' : 'Small';
+            let color;
+            if (number === 0) color = 'Red Violet';
+            else if (number === 5) color = 'Green Violet';
+            else if (number % 2 === 0) color = 'Red';
+            else color = 'Green';
+
+            const timeFactor = (Date.now() % 100) / 100;
+            let confidence = 80 + (hash % 15) + (timeFactor * 5);
+            confidence = Math.max(70, Math.min(95, confidence));
+
+            console.log('Prediction Results:', { number, bigSmall, color, confidence: Math.round(confidence) });
+
+            document.getElementById('kpiNumber').textContent = 'Predicting...';
+            document.getElementById('kpiBS').textContent = 'Predicting...';
+            document.getElementById('kpiColor').textContent = 'Predicting...';
+            document.getElementById('confidenceValue').textContent = 'Calculating...';
+
+            setTimeout(() => {
+                document.getElementById('kpiNumber').textContent = number;
+                document.getElementById('kpiBS').textContent = bigSmall;
+                document.getElementById('kpiBS').className = `kpi-value pill ${bigSmall.toLowerCase()}`;
+                document.getElementById('kpiColor').textContent = color;
+                document.getElementById('kpiColor').className = `kpi-value pill ${color.split(' ')[0].toLowerCase()}`;
+                document.getElementById('confidenceValue').textContent = `${Math.round(confidence)}%`;
+                document.getElementById('confidenceFill').style.width = `${Math.round(confidence)}%`;
+
+                const numEl = document.getElementById('kpiNumber').parentElement.parentElement;
+                const bsEl = document.getElementById('kpiBS').parentElement.parentElement;
+                const colorEl = document.getElementById('kpiColor').parentElement.parentElement;
+
+                numEl.style.display = 'block';
+                bsEl.style.display = 'block';
+                colorEl.style.display = 'block';
+
+                if (mode === 'color') {
+                    numEl.style.display = 'none';
+                    bsEl.style.display = 'none';
+                } else if (mode === 'bigsmall') {
+                    numEl.style.display = 'none';
+                    colorEl.style.display = 'none';
+                } else if (mode === 'number') {
+                    bsEl.style.display = 'none';
+                    colorEl.style.display = 'none';
+                }
+
+                console.log('UI Updated:', {
+                    number: document.getElementById('kpiNumber').textContent,
+                    bigSmall: document.getElementById('kpiBS').textContent,
+                    color: document.getElementById('kpiColor').textContent,
+                    confidence: document.getElementById('confidenceValue').textContent
+                });
+            }, 600);
+        }
+
+        // Countdown function
+        function startCountdown(seconds, callback) {
+            const countdownEl = document.getElementById('countdown');
+            countdownEl.style.display = 'block';
+            let timeLeft = seconds;
+            countdownEl.textContent = `Next prediction in: ${timeLeft}s`;
+
+            const interval = setInterval(() => {
+                timeLeft--;
+                countdownEl.textContent = `Next prediction in: ${timeLeft}s`;
+                if (timeLeft <= 0) {
+                    clearInterval(interval);
+                    callback();
+                }
+            }, 1000);
+        }
+
+        // Show/hide error messages
+        function showError(elementId, message) {
+            const errorEl = document.getElementById(elementId);
+            errorEl.textContent = message;
+            errorEl.style.display = 'block';
+            document.getElementById(elementId.replace('Error', '')).classList.add('input-error');
+            setTimeout(() => {
+                errorEl.style.display = 'none';
+                document.getElementById(elementId.replace('Error', '')).classList.remove('input-error');
+            }, 3000);
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            let autoRunning = false;
+            let autoInterval = null;
+
+            const btnSubmitCode = document.getElementById('btnSubmitCode');
+            btnSubmitCode.addEventListener('click', () => {
+                const code = document.getElementById('accessCode').value;
+                if (code === 'AYAN-123') {
+                    document.getElementById('auth').style.display = 'none';
+                    document.getElementById('main').style.display = 'block';
+                    console.log('Access granted, main UI displayed');
+                } else {
+                    showError('accessCodeError', 'Incorrect access code!');
+                }
+            });
+
+            const btnPredict = document.getElementById('btnPredict');
+            const btnAuto = document.getElementById('btnAuto');
+
+            btnPredict.addEventListener('click', () => {
+                if (autoRunning) {
+                    showError('periodError', 'Stop Auto mode to use manual Predict!');
+                    return;
+                }
+                const period = document.getElementById('period').value;
+                const salt = document.getElementById('salt').value;
+                const mode = document.getElementById('mode').value;
+                if (!period || period.length < 11) {
+                    showError('periodError', 'Enter a valid period number (e.g., 20250826001)!');
+                    return;
+                }
+                predict(period, salt, mode);
+            });
+
+            btnAuto.addEventListener('click', () => {
+                autoRunning = !autoRunning;
+                btnAuto.textContent = `Auto: ${autoRunning ? 'On' : 'Off'}`;
+                const countdownEl = document.getElementById('countdown');
+
+                if (autoRunning) {
+                    const runAuto = () => {
+                        const period = document.getElementById('period').value || '20250826001';
+                        const nextPeriod = (BigInt(period) + 1n).toString();
+                        document.getElementById('period').value = nextPeriod;
+                        const salt = document.getElementById('salt').value;
+                        const mode = document.getElementById('mode').value;
+                        predict(nextPeriod, salt, mode);
+                        if (autoRunning) {
+                            const autoSec = parseInt(document.getElementById('autoSec').value);
+                            startCountdown(autoSec, runAuto);
+                        }
+                    };
+                    runAuto();
+                } else {
+                    clearInterval(autoInterval);
+                    countdownEl.style.display = 'none';
+                    console.log('Auto mode stopped');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
